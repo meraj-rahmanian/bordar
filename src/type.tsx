@@ -17,8 +17,6 @@ export type Vec = {
 };
 
 export type props = {
-    mokh: Vec[],
-    COLORS: string[],
-}
-
-
+  mokh: Vec[];
+  COLORS: string[];
+};

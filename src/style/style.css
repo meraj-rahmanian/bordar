@@ -1,8 +1,7 @@
-:root{
-  --mainColor:#a74efa;
-  --bgColor:#0f0f14;
+:root {
+  --mainColor: #a74efa;
+  --bgColor: #0f0f14;
 }
-
 
 html {
   background-color: #0f0f14;
@@ -16,14 +15,13 @@ html {
   border: 1px solid #a74efa;
 }
 
-
-
-
 .btn-click {
-  transition: transform 0.15s ease, filter 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
 }
 
 .btn-click:active {
-  transform: scale(0.94);    
-  filter: brightness(0.85);   
+  transform: scale(0.94);
+  filter: brightness(0.85);
 }

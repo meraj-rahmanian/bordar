@@ -133,12 +133,12 @@ export default function Ui({ mokh, COLORS, setMokh, bounds }: uiProps) {
     if (!color) return;
 
     setMokh((prev) => [
-      ...prev,
       {
         from: { x, y },
         to: { x: x2, y: y2 },
         color,
       },
+      ...prev,
     ]);
 
     setInputs({ i: "", j: "", x: "", y: "" });
@@ -222,12 +222,12 @@ export default function Ui({ mokh, COLORS, setMokh, bounds }: uiProps) {
     if (!color) return;
 
     setMokh((prev) => [
-      ...prev,
       {
         from: { x, y },
         to: { x: x2, y: y2 },
         color,
       },
+      ...prev,
     ]);
 
     setSelectA("");
@@ -236,7 +236,7 @@ export default function Ui({ mokh, COLORS, setMokh, bounds }: uiProps) {
   }
 
   return (
-    <aside className="w-1/4 min-w-64 max-w-96 h-screen shrink-0 p-2">
+    <aside className="w-1/4 min-w-64 max-w-96 h-full shrink-0 p-2">
       <div
         dir="rtl"
         className="border-main rounded-2xl h-full flex flex-col gap-3 overflow-y-auto p-4"
@@ -335,13 +335,13 @@ export default function Ui({ mokh, COLORS, setMokh, bounds }: uiProps) {
         <span className="h-0.5 w-full bg-[#9a9aa5] rounded-lg"></span>
         <div>
           <span className="font-bold text-lg">محاسبه</span>
-          <div className="gap-1.5 mt-2 flex">
+          <div className="grid grid-cols-2 gap-1.5 mt-2">
             {amal.map((e, index) => {
               return (
                 <button
                   key={index}
                   onClick={() => setHamal(index)}
-                  className={`text-white font-bold border border-(--mainColor) rounded-lg py-0.5 px-3 ${
+                  className={`w-full min-w-0 text-white font-bold border border-(--mainColor) rounded-lg py-1 px-2 ${
                     index === Hamal
                       ? "bg-(--mainColor) shadow-[0_0_8px_var(--mainColor)]"
                       : ""
@@ -372,9 +372,14 @@ export default function Ui({ mokh, COLORS, setMokh, bounds }: uiProps) {
           >
             <span className="text-sm text-[#9a9aa5] font-bold">{lineA}</span>
             <span className="text-sm text-[#9a9aa5] font-bold">{lineB}</span>
-            <span className="text-lg text-(--mainColor) font-extrabold leading-7">{answer}</span>
+            <span className="text-lg text-(--mainColor) font-extrabold leading-7">
+              {answer}
+            </span>
           </div>
-          <button onClick={rasm} className="bg-(--mainColor) w-full items-center justify-center rounded-lg my-2">
+          <button
+            onClick={rasm}
+            className="bg-(--mainColor) w-full items-center justify-center rounded-lg my-2"
+          >
             نمایش اعملیات
           </button>
         </div>

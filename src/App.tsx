@@ -14,7 +14,7 @@ export default function App() {
   });
 
   return (
-    <div dir="rtl" className="flex h-screen overflow-hidden">
+    <div dir="rtl" className="flex h-screen overflow-hidden pt-9">
       <Ui mokh={mokh} COLORS={COLORS} setMokh={setMokh} bounds={bounds} />
       <main className="flex-1 min-w-0 overflow-hidden">
         <Plane mokh={mokh} setMokh={setMokh} setBounds={setBounds} />
@@ -22,6 +22,3 @@ export default function App() {
     </div>
   );
 }
-
-
-

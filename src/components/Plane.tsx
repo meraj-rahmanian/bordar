@@ -84,12 +84,12 @@ export default function Plane({ mokh, setMokh, setBounds }: PlaneProps) {
     }
 
     setMokh((prev) => [
-      ...prev,
       {
         from: start,
         to: clicked,
         color,
       },
+      ...prev,
     ]);
 
     setStart(null);
