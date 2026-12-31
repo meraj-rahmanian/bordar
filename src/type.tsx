@@ -3,6 +3,13 @@ export type Point = {
   y: number;
 };
 
+export type Bounds = {
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+};
+
 export type Vec = {
   from: Point;
   to: Point;

@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { COLORS } from "../constants";
-import type { Point, Vec } from "../type";
+import type { Bounds, Point, Vec } from "../type";
 
 const UNIT = 40;
 
 type PlaneProps = {
   mokh: Vec[];
   setMokh: React.Dispatch<React.SetStateAction<Vec[]>>;
+  setBounds: React.Dispatch<React.SetStateAction<Bounds>>;
 };
 
-export default function Plane({ mokh, setMokh }: PlaneProps) {
+export default function Plane({ mokh, setMokh, setBounds }: PlaneProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
 
@@ -41,23 +42,19 @@ export default function Plane({ mokh, setMokh }: PlaneProps) {
   const middleRow = Math.floor(rows.length / 2);
   const middleCol = Math.floor(cols.length / 2);
 
+  const bounds: Bounds = {
+    minX: -middleCol,
+    maxX: size.width / UNIT - middleCol,
+    minY: middleRow - size.height / UNIT,
+    maxY: middleRow,
+  };
+
+  useEffect(() => {
+    setBounds(bounds);
+  }, [size]);
+
   const [mouse, setMouse] = useState<{ x: number; y: number } | null>(null);
   const [start, setStart] = useState<Point | null>(null);
-  const [availableColors, setAvailableColors] = useState(COLORS);
-
-  function getRandomColor() {
-    if (availableColors.length === 0) return null;
-
-    const randomIndex = Math.floor(Math.random() * availableColors.length);
-
-    const color = availableColors[randomIndex];
-
-    setAvailableColors((prev) =>
-      prev.filter((_, index) => index !== randomIndex),
-    );
-
-    return color;
-  }
 
   function handleMouseMove(e: React.MouseEvent<SVGSVGElement>) {
     const box = e.currentTarget.getBoundingClientRect();
@@ -76,7 +73,9 @@ export default function Plane({ mokh, setMokh }: PlaneProps) {
       return;
     }
 
-    const color = getRandomColor();
+    const usedColors = mokh.map((v) => v.color);
+    const freeColors = COLORS.filter((c) => !usedColors.includes(c));
+    const color = freeColors[Math.floor(Math.random() * freeColors.length)];
 
     if (!color) {
       alert("حداکثر تعداد بردار");

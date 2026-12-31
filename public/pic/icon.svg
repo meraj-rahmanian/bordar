@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="clip">
+      <rect x="36" y="36" width="952" height="952" rx="220" />
+    </clipPath>
+
+    <pattern id="grid" width="119" height="119" patternUnits="userSpaceOnUse">
+      <path d="M 119 0 L 0 0 0 119" fill="none" stroke="#23232e" stroke-width="4" />
+    </pattern>
+
+    <filter id="glowCyan" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowGreen" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowPurple" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowBorder" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#06b6d4" />
+    </marker>
+
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#22c55e" />
+    </marker>
+
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#a74efa" />
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect x="36" y="36" width="952" height="952" rx="220" fill="#0f0f14" />
+
+  <!-- grid -->
+  <g clip-path="url(#clip)">
+    <rect x="36" y="36" width="952" height="952" fill="url(#grid)" />
+  </g>
+
+  <!-- border glow -->
+  <rect x="36" y="36" width="952" height="952" rx="220" fill="none" stroke="#a74efa" stroke-width="10" opacity="0.55" filter="url(#glowBorder)" />
+  <rect x="36" y="36" width="952" height="952" rx="220" fill="none" stroke="#a74efa" stroke-width="12" />
+
+  <!-- parallelogram (dashed) -->
+  <g stroke="#a74efa" stroke-width="10" stroke-linecap="round" stroke-dasharray="24 22" opacity="0.45" fill="none">
+    <line x1="500" y1="430" x2="820" y2="290" />
+    <line x1="630" y1="570" x2="820" y2="290" />
+  </g>
+
+  <!-- resultant vector (purple) -->
+  <line x1="310" y1="720" x2="820" y2="290" stroke="#a74efa" stroke-width="26" stroke-linecap="round" marker-end="url(#arrowPurple)" filter="url(#glowPurple)" />
+
+  <!-- vector green -->
+  <line x1="310" y1="720" x2="630" y2="570" stroke="#22c55e" stroke-width="30" stroke-linecap="round" marker-end="url(#arrowGreen)" filter="url(#glowGreen)" />
+
+  <!-- vector cyan -->
+  <line x1="310" y1="720" x2="500" y2="430" stroke="#06b6d4" stroke-width="30" stroke-linecap="round" marker-end="url(#arrowCyan)" filter="url(#glowCyan)" />
+
+  <!-- origin dot -->
+  <circle cx="310" cy="720" r="30" fill="#0f0f14" stroke="#a74efa" stroke-width="10" filter="url(#glowPurple)" />
+  <circle cx="310" cy="720" r="14" fill="#f8fafc" />
+</svg>
